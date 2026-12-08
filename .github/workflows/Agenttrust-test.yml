@@ -1,0 +1,49 @@
+name: AgentTrust Global API Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agenttrust-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Test API health
+        run: |
+          curl -fsS --retry 2 --max-time 90 \
+            https://agenttrust-global-pilot.onrender.com/health
+
+      - name: Test developer sample
+        run: |
+          curl -fsS --max-time 60 \
+            https://agenttrust-global-pilot.onrender.com/v1/sample
+
+      - name: Test company verification
+        run: |
+          curl -fsS --max-time 60 \
+            'https://agenttrust-global-pilot.onrender.com/v1/verify?company_number=5493001KJTIIGC8Y1R12'
+
+      - name: Test quotation comparison
+        run: |
+          curl -fsS --max-time 30 \
+            -X POST \
+            https://agenttrust-global-pilot.onrender.com/v1/compare \
+            -H 'Content-Type: application/json' \
+            -d '{"item":"Test product","currency":"GBP","quotes":[{"supplier":"A","quantity":10,"unit_price":12,"shipping":5,"tax":25},{"supplier":"B","quantity":10,"unit_price":11,"shipping":12,"tax":24.4}]}'
+
+      - name: Test MCP connection
+        run: |
+          curl -fsS -i --max-time 30 \
+            -X POST \
+            https://agenttrust-global-pilot.onrender.com/mcp \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"AgentTrust-validation","version":"1.0.0"}}}'
