@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AgentTrustGlobal/agenttrust-global",
+  "title": "AgentTrust Global",
+  "description": "Company verification and quotation comparison for autonomous AI purchasing agents.",
+  "repository": {
+    "url": "https://github.com/AgentTrustGlobal/agenttrust-global",
+    "source": "github"
+  },
+  "version": "0.5.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agenttrust-global-pilot.onrender.com/mcp"
+    }
+  ]
+}
